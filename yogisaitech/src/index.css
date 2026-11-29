@@ -194,12 +194,43 @@ a {
   opacity: 0.95;
 }
 
-.brand-logo-img {
-  height: 58px;
+.brand-logo-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-img,
+.brand-logo-main-img {
+  height: 48px;
   width: auto;
-  max-width: 280px;
+  max-width: 250px;
   object-fit: contain;
   display: block;
+}
+
+.brand-dialogue-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 250px;
+  margin-top: 3px;
+  font-family: "Manrope", sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.dialogue-bullet {
+  color: #2563eb;
+  font-size: 8px;
+  padding: 0 2px;
 }
 
 /* Footer Dark Mode Logo Presentation */
@@ -212,9 +243,16 @@ a {
   margin-bottom: 8px;
 }
 
-.light-mode .brand-logo-img {
-  height: 50px;
-  max-width: 240px;
+.light-mode .brand-logo-img,
+.light-mode .brand-logo-main-img {
+  height: 42px;
+  max-width: 220px;
+}
+
+.light-mode .brand-dialogue-tagline {
+  color: #0f172a;
+  max-width: 220px;
+  font-size: 8px;
 }
 
 .brand-logo-mark {
@@ -2008,18 +2046,31 @@ a {
     height: 78px;
   }
 
-  .brand-logo-img {
-    height: 48px;
+  .brand-logo-img,
+  .brand-logo-main-img {
+    height: 42px;
     max-width: 215px;
+  }
+
+  .brand-dialogue-tagline {
+    font-size: 7.2px;
+    max-width: 215px;
+    letter-spacing: 0.03em;
   }
 
   .light-mode.brand-container {
     padding: 7px 14px;
   }
 
-  .light-mode .brand-logo-img {
-    height: 44px;
+  .light-mode .brand-logo-img,
+  .light-mode .brand-logo-main-img {
+    height: 38px;
     max-width: 195px;
+  }
+
+  .light-mode .brand-dialogue-tagline {
+    max-width: 195px;
+    font-size: 6.8px;
   }
 
   .brand-container {
@@ -2450,18 +2501,32 @@ a {
     top: 70px;
   }
 
-  .brand-logo-img {
-    height: 42px;
+  .brand-logo-img,
+  .brand-logo-main-img {
+    height: 36px;
     max-width: 180px;
+  }
+
+  .brand-dialogue-tagline {
+    font-size: 6.2px;
+    max-width: 180px;
+    letter-spacing: 0.02em;
+    margin-top: 2px;
   }
 
   .light-mode.brand-container {
     padding: 6px 12px;
   }
 
-  .light-mode .brand-logo-img {
-    height: 38px;
-    max-width: 165px;
+  .light-mode .brand-logo-img,
+  .light-mode .brand-logo-main-img {
+    height: 32px;
+    max-width: 160px;
+  }
+
+  .light-mode .brand-dialogue-tagline {
+    max-width: 160px;
+    font-size: 5.8px;
   }
 
   .brand-container {
@@ -2597,8 +2662,14 @@ a {
     top: 64px;
   }
 
-  .brand-logo-img {
-    height: 36px;
+  .brand-logo-img,
+  .brand-logo-main-img {
+    height: 32px;
+    max-width: 150px;
+  }
+
+  .brand-dialogue-tagline {
+    font-size: 5.4px;
     max-width: 150px;
   }
 
@@ -2606,9 +2677,15 @@ a {
     padding: 5px 10px;
   }
 
-  .light-mode .brand-logo-img {
-    height: 34px;
-    max-width: 145px;
+  .light-mode .brand-logo-img,
+  .light-mode .brand-logo-main-img {
+    height: 28px;
+    max-width: 135px;
+  }
+
+  .light-mode .brand-dialogue-tagline {
+    max-width: 135px;
+    font-size: 5px;
   }
 
   .lang-toggle {

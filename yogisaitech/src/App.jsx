@@ -36,7 +36,7 @@ const iconMap = {
 const waLink = (message) =>
   `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
 
-// Professional Official Brand Logo Component
+// Professional Official Brand Logo Component with High-Visibility Dialogue
 export function BrandLogo({ light = false, compact = false }) {
   return (
     <a
@@ -44,11 +44,22 @@ export function BrandLogo({ light = false, compact = false }) {
       className={`brand-container ${light ? "light-mode" : "dark-mode"}`}
       aria-label="YogisaiInfotech Home"
     >
-      <img
-        src="/brand-logo.png"
-        alt="YogisaiInfotech - IT Solutions, Digital Signature, Compliance, Creative"
-        className="brand-logo-img"
-      />
+      <div className="brand-logo-lockup">
+        <img
+          src="/brand-logo-main.png"
+          alt="YogisaiInfotech"
+          className="brand-logo-main-img"
+        />
+        <div className="brand-dialogue-tagline" aria-label="IT Solutions, Digital Signature, Compliance, Creative">
+          <span>IT SOLUTIONS</span>
+          <span className="dialogue-bullet">•</span>
+          <span>DIGITAL SIGNATURE</span>
+          <span className="dialogue-bullet">•</span>
+          <span>COMPLIANCE</span>
+          <span className="dialogue-bullet">•</span>
+          <span>CREATIVE</span>
+        </div>
+      </div>
     </a>
   );
 }
