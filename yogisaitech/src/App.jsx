@@ -36,12 +36,49 @@ const iconMap = {
 const waLink = (message) =>
   `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
 
-// Professional Official Brand Logo Component with High-Visibility Dialogue
+// Professional Official Brand Logo Component
+// Light mode is used in the dark footer (previous clean design with new official 3D cube mark)
+// Dark mode is used in the light header (official lockup with high-visibility live dialogue)
 export function BrandLogo({ light = false, compact = false }) {
+  if (light) {
+    return (
+      <a
+        href="#home"
+        className="brand-container light-mode"
+        aria-label="YogisaiInfotech Home"
+      >
+        <div className="brand-logo-mark">
+          <img
+            src="/brand-cube.png"
+            alt="YogisaiInfotech"
+            className="brand-cube-img"
+          />
+        </div>
+        <div className="brand-text-block">
+          <div className="brand-title">
+            <span className="brand-first">YOGISAI</span>
+            <span className="brand-second">INFOTECH</span>
+          </div>
+          {!compact && (
+            <div className="brand-tagline">
+              <span>IT SOLUTIONS</span>
+              <span className="dialogue-bullet">•</span>
+              <span>DIGITAL SIGNATURE</span>
+              <span className="dialogue-bullet">•</span>
+              <span>COMPLIANCE</span>
+              <span className="dialogue-bullet">•</span>
+              <span>CREATIVE</span>
+            </div>
+          )}
+        </div>
+      </a>
+    );
+  }
+
   return (
     <a
       href="#home"
-      className={`brand-container ${light ? "light-mode" : "dark-mode"}`}
+      className="brand-container dark-mode"
       aria-label="YogisaiInfotech Home"
     >
       <div className="brand-logo-lockup">
