@@ -36,67 +36,19 @@ const iconMap = {
 const waLink = (message) =>
   `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
 
-// Professional Official Brand Logo Component
-// Light mode is used in the dark footer (previous clean design with new official 3D cube mark)
-// Dark mode is used in the light header (official lockup with high-visibility live dialogue)
+// Official Brand Logo Component - Unified across header & footer
 export function BrandLogo({ light = false, compact = false }) {
-  if (light) {
-    return (
-      <a
-        href="#home"
-        className="brand-container light-mode"
-        aria-label="YogisaiInfotech Home"
-      >
-        <div className="brand-logo-mark">
-          <img
-            src="/brand-cube.png"
-            alt="YogisaiInfotech"
-            className="brand-cube-img"
-          />
-        </div>
-        <div className="brand-text-block">
-          <div className="brand-title">
-            <span className="brand-first">YOGISAI</span>
-            <span className="brand-second">INFOTECH</span>
-          </div>
-          {!compact && (
-            <div className="brand-tagline">
-              <span>IT SOLUTIONS</span>
-              <span className="dialogue-bullet">•</span>
-              <span>DIGITAL SIGNATURE</span>
-              <span className="dialogue-bullet">•</span>
-              <span>COMPLIANCE</span>
-              <span className="dialogue-bullet">•</span>
-              <span>CREATIVE</span>
-            </div>
-          )}
-        </div>
-      </a>
-    );
-  }
-
   return (
     <a
       href="#home"
-      className="brand-container dark-mode"
+      className={`brand-container ${light ? "light-mode" : "dark-mode"}`}
       aria-label="YogisaiInfotech Home"
     >
-      <div className="brand-logo-lockup">
-        <img
-          src="/brand-logo-main.png"
-          alt="YogisaiInfotech"
-          className="brand-logo-main-img"
-        />
-        <div className="brand-dialogue-tagline" aria-label="IT Solutions, Digital Signature, Compliance, Creative">
-          <span>IT SOLUTIONS</span>
-          <span className="dialogue-bullet">•</span>
-          <span>DIGITAL SIGNATURE</span>
-          <span className="dialogue-bullet">•</span>
-          <span>COMPLIANCE</span>
-          <span className="dialogue-bullet">•</span>
-          <span>CREATIVE</span>
-        </div>
-      </div>
+      <img
+        src={light ? "/brand-logo-darkmode.png" : "/brand-logo.png"}
+        alt="YogisaiInfotech - IT Solutions, Digital Signature, Compliance, Creative"
+        className="brand-logo-img"
+      />
     </a>
   );
 }
