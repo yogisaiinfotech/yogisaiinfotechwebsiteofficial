@@ -36,7 +36,7 @@ const iconMap = {
 const waLink = (message) =>
   `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
 
-// Official Brand Logo Component - Unified across header & footer
+// Official Brand Logo Component - Header logo used across header & footer
 export function BrandLogo({ light = false, compact = false }) {
   return (
     <a
@@ -45,7 +45,7 @@ export function BrandLogo({ light = false, compact = false }) {
       aria-label="YogisaiInfotech Home"
     >
       <img
-        src={light ? "/brand-logo-darkmode.png" : "/brand-logo.png"}
+        src="/brand-logo.png"
         alt="YogisaiInfotech - IT Solutions, Digital Signature, Compliance, Creative"
         className="brand-logo-img"
       />
