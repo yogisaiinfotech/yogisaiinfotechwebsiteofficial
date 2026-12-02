@@ -9,6 +9,7 @@ import {
   Image as ImageIcon
 } from "lucide-react";
 import { companyInfo, content, services, projects } from "./data/content";
+import ServiceBot from "./components/ServiceBot";
 
 const iconMap = {
   database: Database,
@@ -111,6 +112,20 @@ export default function App() {
     navigator.clipboard?.writeText(text);
     setCopiedText(label);
     setTimeout(() => setCopiedText(""), 2000);
+  };
+
+  const handleBotPrefill = (serviceValue, messageText) => {
+    setForm((prev) => ({
+      ...prev,
+      service: serviceValue || prev.service,
+      message: messageText || prev.message
+    }));
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleBotExploreCategory = (groupId) => {
+    setServiceFilter(groupId || "all");
+    document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -917,6 +932,13 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Interactive AI Service Concierge Bot */}
+      <ServiceBot
+        lang={lang}
+        onPrefillService={handleBotPrefill}
+        onExploreCategory={handleBotExploreCategory}
+      />
 
       {/* Floating WhatsApp Action */}
       <a
